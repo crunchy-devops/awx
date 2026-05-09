@@ -1,35 +1,54 @@
 plugins {
     id("java")
-    id("org.jetbrains.kotlin.jvm") version "1.9.21"
-    id("org.jetbrains.intellij") version "1.16.1"
+    // Target Kotlin 2.1+ for better Java 21 support
+    id("org.jetbrains.kotlin.jvm") version "2.3.0"
+    // The NEW plugin ID for the 2.x series
+    id("org.jetbrains.intellij.platform") version "2.3.0"
 }
 
-group = "com.crunchydevops"
-version = "0.1.0"
+group = "training.crunchydevops"
+version = "0.1"
 
 repositories {
     mavenCentral()
+
+    // Required for the new 2.x plugin to find IntelliJ artifacts
+    intellijPlatform {
+        defaultRepositories()
+    }
 }
 
 dependencies {
-    implementation("com.google.code.gson:gson:2.10.1")
+    intellijPlatform {
+        // Targets your specific Build #IU-261.23567.138
+        intellijIdeaUltimate("2026.1.1")
+
+        // Essential tools for modern plugin development
+        instrumentationTools()
+        pluginVerifier()
+    }
+    
+    // Add missing dependencies
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("com.google.code.gson:gson:2.10.1")
 }
 
-intellij {
-    version.set("2023.3")
-    type.set("IC")
-    plugins.set(listOf())
+// Configure Java and Kotlin to use version 21
+kotlin {
+    jvmToolchain (21)
 }
 
 tasks {
-    withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile> {
-        kotlinOptions.jvmTarget = "17"
+    // Ensure the compiled bytecode is compatible with Java 21
+    withType<JavaCompile> {
+        sourceCompatibility = "21"
+        targetCompatibility = "21"
     }
 
     patchPluginXml {
-        sinceBuild.set("233")
-        untilBuild.set("243.*")
+        // Matches the 261 build branch for 2026.1.1
+        sinceBuild.set("261")
+        //untilBuild.set("261.*")
     }
 
     signPlugin {

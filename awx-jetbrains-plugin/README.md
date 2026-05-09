@@ -1,6 +1,7 @@
 # AWX Ansible Manager - JetBrains Plugin
 
-A JetBrains IDE plugin for managing AWX (Ansible Automation Platform) directly from IntelliJ IDEA, PyCharm, WebStorm, and other JetBrains IDEs.
+A JetBrains IDE plugin for managing AWX (Ansible Automation Platform) directly from IntelliJ IDEA, 
+PyCharm, WebStorm, and other JetBrains IDEs.
 
 ## Features
 
