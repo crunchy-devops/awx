@@ -1,0 +1,114 @@
+<idea-plugin>
+    <id>com.crunchydevops.awx</id>
+    <name>AWX Ansible Manager</name>
+    <vendor email="hmeftah@system-dev.io" url="https://github.com/crunchy-devops">Crunchy DevOps</vendor>
+
+    <description><![CDATA[
+    <h2>AWX Ansible Manager Plugin</h2>
+    <p>Manage AWX (Ansible Automation Platform) directly from your JetBrains IDE.</p>
+    <ul>
+        <li><b>Jobs</b> - Launch, monitor, cancel, and view job history with real-time stdout</li>
+        <li><b>Credentials</b> - Create, edit, delete credentials with type-aware forms</li>
+        <li><b>Inventories</b> - Manage inventories, hosts, and groups</li>
+        <li><b>Templates</b> - Job templates and workflow templates CRUD</li>
+        <li><b>Monitoring</b> - Grafana dashboard integration</li>
+        <li><b>Ansible Lint</b> - Run ansible-lint with inline diagnostics</li>
+        <li><b>Molecule</b> - Run molecule test scenarios from IDE</li>
+    </ul>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="AWX Manager"
+                    secondary="false"
+                    anchor="left"
+                    factoryClass="com.crunchydevops.awx.toolwindow.AwxToolWindowFactory"
+                    icon="/icons/awx.svg"/>
+
+        <applicationConfigurable
+                parentId="tools"
+                instance="com.crunchydevops.awx.config.AwxSettingsConfigurable"
+                id="com.crunchydevops.awx.config.AwxSettingsConfigurable"
+                displayName="AWX Manager"/>
+
+        <applicationService
+                serviceImplementation="com.crunchydevops.awx.config.AwxSettingsState"/>
+
+        <notificationGroup id="AWX Manager"
+                           displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <group id="AwxManager.MainMenu"
+               text="AWX Manager"
+               description="AWX Ansible Manager actions"
+               popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+
+            <group id="AwxManager.Jobs"
+                   text="Jobs"
+                   description="Job management"
+                   popup="true">
+                <action id="AwxManager.Jobs.List"
+                        class="com.crunchydevops.awx.actions.ListJobsAction"
+                        text="List Jobs"
+                        description="List all AWX jobs"/>
+                <action id="AwxManager.Jobs.Launch"
+                        class="com.crunchydevops.awx.actions.LaunchJobAction"
+                        text="Launch Job"
+                        description="Launch a job from template"/>
+            </group>
+
+            <group id="AwxManager.Templates"
+                   text="Templates"
+                   description="Template management"
+                   popup="true">
+                <action id="AwxManager.Templates.List"
+                        class="com.crunchydevops.awx.actions.ListTemplatesAction"
+                        text="List Job Templates"
+                        description="List all job templates"/>
+                <action id="AwxManager.Templates.ListWorkflow"
+                        class="com.crunchydevops.awx.actions.ListWorkflowTemplatesAction"
+                        text="List Workflow Templates"
+                        description="List all workflow templates"/>
+            </group>
+
+            <group id="AwxManager.Inventories"
+                   text="Inventories"
+                   description="Inventory management"
+                   popup="true">
+                <action id="AwxManager.Inventories.List"
+                        class="com.crunchydevops.awx.actions.ListInventoriesAction"
+                        text="List Inventories"
+                        description="List all inventories"/>
+            </group>
+
+            <group id="AwxManager.Credentials"
+                   text="Credentials"
+                   description="Credential management"
+                   popup="true">
+                <action id="AwxManager.Credentials.List"
+                        class="com.crunchydevops.awx.actions.ListCredentialsAction"
+                        text="List Credentials"
+                        description="List all credentials"/>
+                <action id="AwxManager.Credentials.Create"
+                        class="com.crunchydevops.awx.actions.CreateCredentialAction"
+                        text="Create Credential"
+                        description="Create a new credential"/>
+            </group>
+
+            <separator/>
+
+            <action id="AwxManager.RefreshAll"
+                    class="com.crunchydevops.awx.actions.RefreshAllAction"
+                    text="Refresh All"
+                    description="Refresh all AWX data"/>
+
+            <action id="AwxManager.OpenSettings"
+                    class="com.crunchydevops.awx.actions.OpenSettingsAction"
+                    text="Settings..."
+                    description="Open AWX Manager settings"/>
+        </group>
+    </actions>
+</idea-plugin>
